@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Pricing Configuration UI</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Configuration for Professional Look -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Slate 50 */
+        }
+        .tab-button.active {
+            border-bottom: 2px solid #10b981; /* Emerald 500 */
+            color: #10b981;
+            font-weight: 600;
+        }
+        .input-currency {
+            font-weight: 600;
+            color: #1f2937; /* Gray 800 */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-6xl mx-auto bg-white shadow-xl rounded-xl p-4 sm:p-8">
+
+        <!-- Header -->
+        <header class="mb-8 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-900">Global Pricing Setup</h1>
+            <p class="text-gray-500 mt-1">Configure plan types and their respective pricing scenarios across all conditions. Currently applying subscription logic for all conditions.</p>
+        </header>
+
+        <!-- Main Currency Selector -->
+        <div class="mb-8 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-lg flex justify-between items-center">
+            <div class="flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2h-1c-1.657 0-3 .895-3 2s1.343 2 3 2m-3-12h2m-2 4h4m-2 10h4m-2-4v2m0-12v2m0 8h2m-2 4h4m-2-4v2m0-12v2" />
+                </svg>
+                <span class="text-sm font-medium text-yellow-800">Note: Subscription is currently enabled for all conditions.</span>
+            </div>
+            <select id="currencySelector" class="p-2 border border-gray-300 rounded-lg text-sm font-medium focus:ring-emerald-500 focus:border-emerald-500">
+                <option value="AUD">AUD - Australian Dollar</option>
+                <option value="USD">USD - US Dollar</option>
+                <option value="EUR">EUR - Euro</option>
+            </select>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex border-b border-gray-200 mb-6">
+            <button id="tab-pay-per-consultation" class="tab-button p-3 mr-4 focus:outline-none active" onclick="showTab('pay-per-consultation')">
+                1. Pay Per Consultation
+            </button>
+            <button id="tab-subscription" class="tab-button p-3 focus:outline-none" onclick="showTab('subscription')">
+                2. Subscription (Monthly)
+            </button>
+        </div>
+
+        <!-- Tab Content -->
+
+        <!-- 1. PAY PER CONSULTATION SECTION -->
+        <div id="content-pay-per-consultation" class="tab-content">
+            <!-- Pricing Type Toggle -->
+            <div class="flex items-center space-x-6 mb-6">
+                <span class="font-medium text-gray-700">Pricing Type:</span>
+                <div class="flex space-x-2 p-1 bg-gray-100 rounded-lg">
+                    <button class="toggle-btn px-4 py-2 text-sm font-medium rounded-lg bg-white shadow" data-target="pay-base">Base Pricing</button>
+                    <button class="toggle-btn px-4 py-2 text-sm font-medium rounded-lg text-gray-500" data-target="pay-custom">Customized Pricing</button>
+                </div>
+            </div>
+
+            <!-- Base Pricing Content -->
+            <div id="pay-base" class="pricing-content space-y-6">
+                <h2 class="text-xl font-semibold text-gray-800 border-b pb-2">Base Pricing (Applies to all conditions globally)</h2>
+                <div id="basePricingInputs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Base Price Item -->
+                    <div data-consult-type="Routine" class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <label for="price-routine" class="block text-sm font-medium text-gray-600">Routine Consultation</label>
+                        <div class="mt-1 flex rounded-md shadow-sm">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                            <input type="number" id="price-routine" value="50.00" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                        </div>
+                    </div>
+                    <!-- Other Base Price Items -->
+                    <div data-consult-type="VIP" class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <label for="price-vip" class="block text-sm font-medium text-gray-600">VIP Consultation</label>
+                        <div class="mt-1 flex rounded-md shadow-sm">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                            <input type="number" id="price-vip" value="75.00" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                        </div>
+                    </div>
+                    <div data-consult-type="Video" class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <label for="price-video" class="block text-sm font-medium text-gray-600">Video Consultation</label>
+                        <div class="mt-1 flex rounded-md shadow-sm">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                            <input type="number" id="price-video" value="60.00" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                        </div>
+                    </div>
+                    <div data-consult-type="Insurance Copay" class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <label for="price-insurance-copay" class="block text-sm font-medium text-gray-600">Insurance Copay</label>
+                        <div class="mt-1 flex rounded-md shadow-sm">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                            <input type="number" id="price-insurance-copay" value="10.00" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                        </div>
+                    </div>
+                    <div data-consult-type="Insurance Audio" class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <label for="price-insurance-audio" class="block text-sm font-medium text-gray-600">Insurance Audio Consultation</label>
+                        <div class="mt-1 flex rounded-md shadow-sm">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                            <input type="number" id="price-insurance-audio" value="0.00" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                        </div>
+                    </div>
+                    <div data-consult-type="Refill" class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <label for="price-refill" class="block text-sm font-medium text-gray-600">Refill Only</label>
+                        <div class="mt-1 flex rounded-md shadow-sm">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                            <input type="number" id="price-refill" value="30.00" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customized Pricing Content (Initially hidden) -->
+            <div id="pay-custom" class="pricing-content hidden">
+                <h2 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-6">Customized Pricing (Per Condition)</h2>
+                
+                <!-- Condition Selector -->
+                <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400 mb-6">
+                    <label for="condition-select-ppc" class="block text-sm font-medium text-blue-800 mb-2">Select Condition(s) to Customize</label>
+                    <select id="condition-select-ppc" multiple class="w-full p-2 border border-blue-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 h-24 text-sm">
+                        <option>Seasonal Allergies</option>
+                        <option>Common Cold</option>
+                        <option>Dermatology: Acne</option>
+                        <option>Mental Health: Anxiety</option>
+                        <option>Chronic Pain Management</option>
+                    </select>
+                    <p class="text-xs text-blue-600 mt-2">Hold Ctrl/Cmd to select multiple conditions.</p>
+                </div>
+
+                <!-- Pricing Table for Initial and Follow-up -->
+                <h3 class="text-lg font-medium text-gray-700 mb-4">Pricing for Selected Conditions:</h3>
+                <div class="overflow-x-auto rounded-lg shadow-md border">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Consultation Type</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Initial Pricing (<span class="currency-symbol">AUD</span>)</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Follow-up Pricing (<span class="currency-symbol">AUD</span>)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <!-- Consult Type Row Template -->
+                            <!-- Note: The types here are the same as Base Pricing, minus Refill, as Refill is generally a follow-up action. -->
+                            <!-- Routine -->
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Routine</td>
+                                <td class="px-6 py-4 whitespace-nowrap"><input type="number" value="55.00" class="w-full input-currency border border-gray-300 rounded-lg p-2 text-sm"></td>
+                                <td class="px-6 py-4 whitespace-nowrap"><input type="number" value="40.00" class="w-full input-currency border border-gray-300 rounded-lg p-2 text-sm"></td>
+                            </tr>
+                            <!-- VIP -->
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">VIP</td>
+                                <td class="px-6 py-4 whitespace-nowrap"><input type="number" value="80.00" class="w-full input-currency border border-gray-300 rounded-lg p-2 text-sm"></td>
+                                <td class="px-6 py-4 whitespace-nowrap"><input type="number" value="65.00" class="w-full input-currency border border-gray-300 rounded-lg p-2 text-sm"></td>
+                            </tr>
+                            <!-- Video -->
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Video</td>
+                                <td class="px-6 py-4 whitespace-nowrap"><input type="number" value="65.00" class="w-full input-currency border border-gray-300 rounded-lg p-2 text-sm"></td>
+                                <td class="px-6 py-4 whitespace-nowrap"><input type="number" value="50.00" class="w-full input-currency border border-gray-300 rounded-lg p-2 text-sm"></td>
+                            </tr>
+                            <!-- Insurance Copay -->
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Insurance Copay</td>
+                                <td class="px-6 py-4 whitespace-nowrap"><input type="number" value="10.00" class="w-full input-currency border border-gray-300 rounded-lg p-2 text-sm"></td>
+                                <td class="px-6 py-4 whitespace-nowrap"><input type="number" value="5.00" class="w-full input-currency border border-gray-300 rounded-lg p-2 text-sm"></td>
+                            </tr>
+                            <!-- Insurance Audio -->
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Insurance Audio</td>
+                                <td class="px-6 py-4 whitespace-nowrap"><input type="number" value="0.00" class="w-full input-currency border border-gray-300 rounded-lg p-2 text-sm"></td>
+                                <td class="px-6 py-4 whitespace-nowrap"><input type="number" value="0.00" class="w-full input-currency border border-gray-300 rounded-lg p-2 text-sm"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. SUBSCRIPTION SECTION -->
+        <div id="content-subscription" class="tab-content hidden">
+             <!-- Pricing Type Toggle -->
+            <div class="flex items-center space-x-6 mb-6">
+                <span class="font-medium text-gray-700">Pricing Type:</span>
+                <div class="flex space-x-2 p-1 bg-gray-100 rounded-lg">
+                    <button class="toggle-btn px-4 py-2 text-sm font-medium rounded-lg bg-white shadow" data-target="sub-base">Base Pricing</button>
+                    <button class="toggle-btn px-4 py-2 text-sm font-medium rounded-lg text-gray-500" data-target="sub-custom">Customized Pricing</button>
+                </div>
+            </div>
+
+            <!-- Base Pricing Content -->
+            <div id="sub-base" class="pricing-content space-y-6">
+                <h2 class="text-xl font-semibold text-gray-800 border-b pb-2">Base Pricing (Monthly Subscription - Applies to all conditions globally)</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <label for="sub-fee" class="block text-sm font-medium text-gray-600">Monthly Subscription Fee</label>
+                        <div class="mt-1 flex rounded-md shadow-sm">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                            <input type="number" id="sub-fee" value="29.99" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <label for="enrollment-initial" class="block text-sm font-medium text-gray-600">Enrollment Fee (Initial)</label>
+                        <div class="mt-1 flex rounded-md shadow-sm">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                            <input type="number" id="enrollment-initial" value="15.00" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <label for="enrollment-followup" class="block text-sm font-medium text-gray-600">Enrollment Fee (Follow-up)</label>
+                        <div class="mt-1 flex rounded-md shadow-sm">
+                            <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                            <input type="number" id="enrollment-followup" value="5.00" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customized Pricing Content (Initially hidden) -->
+            <div id="sub-custom" class="pricing-content hidden">
+                <h2 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-6">Customized Subscription (Per Condition / Group)</h2>
+                
+                <!-- Condition Selector -->
+                <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-400 mb-6">
+                    <label for="condition-select-sub" class="block text-sm font-medium text-green-800 mb-2">Select Condition(s) to Apply Subscription To</label>
+                    <select id="condition-select-sub" multiple class="w-full p-2 border border-green-300 rounded-lg focus:ring-green-500 focus:border-green-500 h-24 text-sm">
+                        <option>Seasonal Allergies</option>
+                        <option>Common Cold</option>
+                        <option>Dermatology: Acne</option>
+                        <option>Mental Health: Anxiety</option>
+                        <option>Chronic Pain Management</option>
+                    </select>
+                    <p class="text-xs text-green-600 mt-2">Hold Ctrl/Cmd to select multiple conditions.</p>
+                </div>
+
+                <!-- Grouping Toggle -->
+                <div class="flex items-center justify-between p-4 bg-white border rounded-lg shadow-sm mb-6">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="grouping-toggle" onchange="toggleGrouping()" class="h-5 w-5 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
+                        <label for="grouping-toggle" class="ml-3 text-lg font-medium text-gray-800">
+                            Group Selected Conditions (One Subscription, Unlimited Consultations)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Grouping/Non-Grouping Pricing Fields -->
+                <div id="subscription-pricing-details" class="space-y-4 p-4 border rounded-lg bg-gray-50">
+                    <h3 id="pricing-title" class="text-lg font-semibold text-gray-700">Non-Grouped Pricing per Condition</h3>
+                    <p id="pricing-description" class="text-sm text-gray-600">The subscription fee below will apply to each selected condition individually.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="p-4 bg-white rounded-lg border">
+                            <label for="sub-fee-custom" class="block text-sm font-medium text-gray-600">Monthly Subscription Fee</label>
+                            <div class="mt-1 flex rounded-md shadow-sm">
+                                <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                                <input type="number" id="sub-fee-custom" value="19.99" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                            </div>
+                        </div>
+                        <div class="p-4 bg-white rounded-lg border">
+                            <label for="enrollment-initial-custom" class="block text-sm font-medium text-gray-600">Enrollment Fee (Initial)</label>
+                            <div class="mt-1 flex rounded-md shadow-sm">
+                                <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                                <input type="number" id="enrollment-initial-custom" value="10.00" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                            </div>
+                        </div>
+                        <div class="p-4 bg-white rounded-lg border">
+                            <label for="enrollment-followup-custom" class="block text-sm font-medium text-gray-600">Enrollment Fee (Follow-up)</label>
+                            <div class="mt-1 flex rounded-md shadow-sm">
+                                <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm currency-symbol">AUD</span>
+                                <input type="number" id="enrollment-followup-custom" value="0.00" class="input-currency flex-1 block w-full rounded-none rounded-r-md sm:text-sm border-gray-300 p-2.5">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Save Button -->
+        <div class="mt-10 pt-6 border-t flex justify-end">
+            <button class="px-6 py-3 bg-emerald-500 text-white font-semibold rounded-lg shadow-md hover:bg-emerald-600 transition duration-150 focus:outline-none focus:ring-4 focus:ring-emerald-300">
+                Save Global Pricing Configuration
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // DOM Elements
+        const tabs = {
+            'pay-per-consultation': document.getElementById('content-pay-per-consultation'),
+            'subscription': document.getElementById('content-subscription')
+        };
+        const tabButtons = {
+            'pay-per-consultation': document.getElementById('tab-pay-per-consultation'),
+            'subscription': document.getElementById('tab-subscription')
+        };
+        const currencySelector = document.getElementById('currencySelector');
+        const currencySymbols = document.querySelectorAll('.currency-symbol');
+        const payPricingContents = {
+            'pay-base': document.getElementById('pay-base'),
+            'pay-custom': document.getElementById('pay-custom')
+        };
+        const subPricingContents = {
+            'sub-base': document.getElementById('sub-base'),
+            'sub-custom': document.getElementById('sub-custom')
+        };
+        const payToggleBtns = document.querySelectorAll('#content-pay-per-consultation .toggle-btn');
+        const subToggleBtns = document.querySelectorAll('#content-subscription .toggle-btn');
+        const groupingToggle = document.getElementById('grouping-toggle');
+        const pricingTitle = document.getElementById('pricing-title');
+        const pricingDescription = document.getElementById('pricing-description');
+
+        // Initial Tab Setup (Default to Pay Per Consultation)
+        function showTab(tabName) {
+            for (const name in tabs) {
+                tabs[name].classList.add('hidden');
+                tabButtons[name].classList.remove('active');
+            }
+            tabs[tabName].classList.remove('hidden');
+            tabButtons[tabName].classList.add('active');
+
+            // Ensure the correct default pricing content is shown when switching tabs
+            if (tabName === 'pay-per-consultation') {
+                togglePricingContent('pay-base', payPricingContents, payToggleBtns);
+            } else if (tabName === 'subscription') {
+                togglePricingContent('sub-base', subPricingContents, subToggleBtns);
+            }
+        }
+
+        // Toggle Base/Custom Pricing Content
+        function togglePricingContent(targetId, contentMap, buttons) {
+            for (const id in contentMap) {
+                if (id === targetId) {
+                    contentMap[id].classList.remove('hidden');
+                } else {
+                    contentMap[id].classList.add('hidden');
+                }
+            }
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-white', 'shadow', 'text-gray-500');
+                if (btn.dataset.target === targetId) {
+                    btn.classList.add('bg-white', 'shadow');
+                } else {
+                    btn.classList.add('text-gray-500');
+                }
+            });
+        }
+
+        // Event listener for Pay Per Consultation toggle buttons
+        payToggleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                togglePricingContent(btn.dataset.target, payPricingContents, payToggleBtns);
+            });
+        });
+
+        // Event listener for Subscription toggle buttons
+        subToggleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                togglePricingContent(btn.dataset.target, subPricingContents, subToggleBtns);
+            });
+        });
+
+        // Event listener for Currency Selector
+        currencySelector.addEventListener('change', (event) => {
+            const newCurrency = event.target.value;
+            currencySymbols.forEach(span => {
+                span.textContent = newCurrency;
+            });
+            console.log(`Currency updated to ${newCurrency}`);
+        });
+
+        // Grouping Toggle Logic for Subscription
+        function toggleGrouping() {
+            if (groupingToggle.checked) {
+                pricingTitle.textContent = "Grouped Pricing for All Selected Conditions";
+                pricingDescription.textContent = "One subscription fee provides unlimited consultation access to ALL selected conditions (e.g., Seasonal Allergies, Cold, Fever).";
+            } else {
+                pricingTitle.textContent = "Non-Grouped Pricing per Condition";
+                pricingDescription.textContent = "The subscription fee below will apply to each selected condition individually.";
+            }
+        }
+
+        // Initialize the UI
+        showTab('pay-per-consultation'); // Start with the first tab active
+        toggleGrouping(); // Initialize grouping labels
+    </script>
+</body>
+</html>
